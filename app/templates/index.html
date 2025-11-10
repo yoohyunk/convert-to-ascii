@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Image / Video → ASCII</title>
+    <style>
+  :root {
+    --bg-body: #f5f5f7;
+    --bg-card: #ffffff;
+    --bg-ascii: #ffffff;
+    --border-soft: #dddddd;
+    --text-main: #111111;
+    --text-muted: #555555;
+    --accent: #2563eb;       /* 버튼 파란색 */
+    --accent-hover: #1d4ed8;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      sans-serif;
+    background: var(--bg-body);
+    color: var(--text-main);
+    padding: 2rem;
+    margin: 0;
+  }
+
+  h1 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+  }
+
+  h2 {
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  p {
+    color: var(--text-muted);
+  }
+
+  form {
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    background: var(--bg-card);
+  }
+
+  input[type="file"] {
+    margin-right: 0.75rem;
+  }
+
+  label {
+    margin-left: 0.5rem;
+    margin-right: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  input[type="number"] {
+    width: 80px;
+    padding: 0.15rem 0.3rem;
+    border-radius: 4px;
+    border: 1px solid var(--border-soft);
+  }
+
+  button {
+    margin-left: 0.75rem;
+    padding: 0.35rem 0.9rem;
+    cursor: pointer;
+    border-radius: 999px;
+    border: none;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  button:hover {
+    background: var(--accent-hover);
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid var(--border-soft);
+    margin: 2rem 0;
+  }
+
+  pre {
+    background: var(--bg-ascii);   /* 흰 배경 */
+    color: #000000;                /* 검은 글자 */
+    padding: 1rem;
+    margin-top: 1rem;
+    overflow-x: auto;
+    white-space: pre;
+    font-family: "SF Mono", Menlo, Monaco, Consolas, "Courier New", monospace;
+    font-size: 6px;   /* 더 디테일 원하면 6px, 너무 작으면 7~8로 */
+    line-height: 6px;
+    border-radius: 10px;
+    border: 1px solid var(--border-soft);
+  }
+
+  .hint {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+  }
+    </style>
+
+  </head>
+  <body>
+    <h1>Image / Video → ASCII</h1>
+
+    <h2>Image → ASCII</h2>
+    <form action="/image-ascii" method="post" enctype="multipart/form-data">
+      <input type="file" name="file" accept="image/*" required />
+      <label>Width: <input type="number" name="width" value="100" /></label>
+      <button type="submit">Convert</button>
+    </form>
+
+    {% if ascii_image %}
+    <h3>Result</h3>
+    <pre>{{ ascii_image }}</pre>
+    {% endif %}
+
+    <hr />
+
+    <h2>Video → ASCII (first N frames as text)</h2>
+    <form action="/video-ascii" method="post" enctype="multipart/form-data">
+      <input type="file" name="file" accept="video/*" required />
+      <label>Width: <input type="number" name="width" value="80" /></label>
+      <label>Frames: <input type="number" name="frames" value="30" /></label>
+      <button type="submit">Convert</button>
+    </form>
+
+    <p>Video result will open as plain text (or download) in your browser.</p>
+  </body>
+</html>
